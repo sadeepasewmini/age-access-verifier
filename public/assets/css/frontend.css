@@ -1,0 +1,21 @@
+/**
+ * Age Access Verifier - Core Frontend Styles
+ */
+
+body.aav-locked {
+	overflow: hidden !important;
+	height: 100vh !important;
+	touch-action: none;
+}
+
+body.aav-locked > *:not(#aav-popup-overlay):not(#wpadminbar) {
+	filter: blur(8px) brightness(0.7);
+	-webkit-filter: blur(8px) brightness(0.7);
+	pointer-events: none !important;
+	user-select: none !important;
+	transition: filter 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aav-hidden {
+	display: none !important;
+}

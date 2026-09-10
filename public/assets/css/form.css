@@ -1,0 +1,193 @@
+/**
+ * Age Access Verifier - Form & Controls Styles
+ */
+
+.aav-form {
+	width: 100%;
+}
+
+.aav-instruction {
+	margin-bottom: 20px !important;
+	text-align: center !important;
+}
+
+.aav-instruction p {
+	margin: 0 !important;
+	font-size: 14.5px !important;
+	line-height: 1.5 !important;
+	color: var(--aav-card-text, #f8fafc) !important;
+	opacity: 0.85 !important;
+	background: transparent !important;
+}
+
+/* Date of Birth Container */
+.aav-dob-container {
+	margin-bottom: 20px !important;
+}
+
+.aav-label {
+	display: block !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.05em !important;
+	margin-bottom: 6px !important;
+	opacity: 0.85 !important;
+	color: var(--aav-card-text, #f8fafc) !important;
+	text-align: left !important;
+	background: transparent !important;
+}
+
+/* 3-Dropdown Grid (Day, Month, Year) */
+.aav-dmy-grid {
+	display: grid;
+	grid-template-columns: 1fr 1.4fr 1fr;
+	gap: 12px;
+}
+
+.aav-select-wrapper {
+	display: flex;
+	flex-direction: column;
+}
+
+.aav-select,
+.aav-date-input {
+	width: 100% !important;
+	height: 48px !important;
+	background: rgba(255, 255, 255, 0.08) !important;
+	border: 1px solid rgba(255, 255, 255, 0.2) !important;
+	border-radius: 8px !important;
+	color: inherit !important;
+	font-size: 15px !important;
+	padding: 0 14px !important;
+	outline: none !important;
+	transition: all 0.2s ease-in-out !important;
+	appearance: none !important;
+	-webkit-appearance: none !important;
+	box-shadow: none !important;
+	box-sizing: border-box !important;
+}
+
+.aav-select {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.7)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 12px center !important;
+	padding-right: 36px !important;
+	cursor: pointer;
+}
+
+.aav-select option {
+	background-color: #1e293b;
+	color: #f8fafc;
+}
+
+.aav-select:focus,
+.aav-date-input:focus {
+	border-color: var(--aav-accent, #3b82f6) !important;
+	background-color: rgba(255, 255, 255, 0.12) !important;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3) !important;
+}
+
+/* Alert Notification Box */
+.aav-alert-box {
+	padding: 12px 16px;
+	border-radius: 8px;
+	font-size: 13.5px;
+	line-height: 1.45;
+	margin-bottom: 18px;
+	text-align: center;
+	transition: all 0.25s ease-in-out;
+}
+
+.aav-alert-error {
+	background: rgba(239, 68, 68, 0.15);
+	border: 1px solid rgba(239, 68, 68, 0.4);
+	color: #fca5a5;
+	animation: aav-shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.aav-alert-success {
+	background: rgba(16, 185, 129, 0.15);
+	border: 1px solid rgba(16, 185, 129, 0.4);
+	color: #6ee7b7;
+}
+
+/* Submit Button */
+.aav-submit-container {
+	margin-top: 10px;
+}
+
+.aav-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 50px;
+	padding: 0 24px;
+	background: var(--aav-accent, #3b82f6);
+	color: #ffffff;
+	border: none;
+	border-radius: 8px;
+	font-size: 15.5px;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	transition: all 0.2s ease-in-out;
+	position: relative;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+	box-sizing: border-box;
+}
+
+.aav-btn:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+	filter: brightness(1.1);
+	color: #ffffff;
+}
+
+.aav-btn:active {
+	transform: translateY(0);
+}
+
+.aav-btn:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+	transform: none;
+}
+
+/* Spinner */
+.aav-btn-spinner {
+	width: 18px;
+	height: 18px;
+	border: 2px solid rgba(255, 255, 255, 0.3);
+	border-top-color: #ffffff;
+	border-radius: 50%;
+	display: inline-block;
+	margin-right: 8px;
+	animation: aav-spin 0.75s linear infinite;
+}
+
+@keyframes aav-spin {
+	to { transform: rotate(360deg); }
+}
+
+@keyframes aav-shake {
+	10%, 90% { transform: translate3d(-1px, 0, 0); }
+	20%, 80% { transform: translate3d(2px, 0, 0); }
+	30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+	40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+/* Responsive adjustment */
+@media (max-width: 480px) {
+	.aav-dmy-grid {
+		grid-template-columns: 1fr 1fr 1fr;
+		gap: 8px;
+	}
+	.aav-select,
+	.aav-date-input {
+		height: 44px !important;
+		font-size: 14px !important;
+		padding: 0 8px !important;
+	}
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1e40af" />
+    </linearGradient>
+    <linearGradient id="innerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+  <!-- Background Shield -->
+  <path d="M64 12 L112 32 V68 C112 96 64 116 64 116 C64 116 16 96 16 68 V32 Z" fill="url(#shieldGrad)" />
+  <!-- Inner Shield Highlight -->
+  <path d="M64 22 L102 38 V67 C102 90 64 106 64 106 C64 106 26 90 26 67 V38 Z" fill="url(#innerGrad)" opacity="0.25" />
+  <!-- 18+ Text / Emblem -->
+  <text x="64" y="73" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="34" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-1">18+</text>
+</svg>

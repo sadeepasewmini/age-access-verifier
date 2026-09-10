@@ -1,0 +1,308 @@
+/**
+ * Age Access Verifier - Modal Popup & Feedback Styles
+ */
+
+#aav-popup-overlay {
+	position: fixed !important;
+	top: 0 !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	width: 100vw !important;
+	height: 100vh !important;
+	background: var(--aav-overlay-bg, rgba(15, 23, 42, 0.9)) !important;
+	backdrop-filter: blur(12px) !important;
+	-webkit-backdrop-filter: blur(12px) !important;
+	z-index: 9999999 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	padding: 20px !important;
+	box-sizing: border-box !important;
+	margin: 0 !important;
+	opacity: 1 !important;
+	transition: opacity 0.35s ease-in-out, visibility 0.35s ease-in-out !important;
+}
+
+#aav-popup-overlay.aav-fade-out {
+	opacity: 0 !important;
+	visibility: hidden !important;
+}
+
+/* Modal Card */
+#aav-popup-overlay .aav-modal-card,
+.aav-verification-container .aav-modal-card {
+	all: initial;
+	box-sizing: border-box !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+	width: 100% !important;
+	max-width: var(--aav-popup-max-width, 480px) !important;
+	background: var(--aav-card-bg, #1e293b) !important;
+	background-color: var(--aav-card-bg, #1e293b) !important;
+	color: var(--aav-card-text, #f8fafc) !important;
+	border-radius: 16px !important;
+	padding: 36px 32px !important;
+	box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+	animation: aav-modal-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+	position: relative !important;
+	text-align: center !important;
+	margin: 0 auto !important;
+	display: block !important;
+	border: none !important;
+}
+
+@keyframes aav-modal-enter {
+	from {
+		opacity: 0;
+		transform: scale(0.94) translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+}
+
+/* Header Container */
+#aav-popup-overlay .aav-card-header,
+.aav-verification-container .aav-card-header {
+	background: transparent !important;
+	background-color: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	margin: 0 0 22px 0 !important;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: center !important;
+	text-align: center !important;
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+/* Logo */
+#aav-popup-overlay .aav-logo-wrap,
+.aav-verification-container .aav-logo-wrap {
+	margin: 0 auto 18px auto !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	padding: 8px 18px !important;
+	background: rgba(255, 255, 255, 0.96) !important;
+	border-radius: 12px !important;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
+	max-width: 240px !important;
+	box-sizing: border-box !important;
+}
+
+#aav-popup-overlay .aav-logo,
+.aav-verification-container .aav-logo {
+	max-height: 48px !important;
+	max-width: 200px !important;
+	width: auto !important;
+	height: auto !important;
+	object-fit: contain !important;
+	display: block !important;
+	border: none !important;
+	box-shadow: none !important;
+	image-rendering: -webkit-optimize-contrast !important;
+}
+
+/* 18+ Shield Emblem */
+#aav-popup-overlay .aav-badge-shield,
+.aav-verification-container .aav-badge-shield {
+	width: 60px !important;
+	height: 60px !important;
+	min-width: 60px !important;
+	min-height: 60px !important;
+	margin: 0 auto 16px auto !important;
+	background: rgba(59, 130, 246, 0.12) !important;
+	border: 2px solid rgba(59, 130, 246, 0.4) !important;
+	border-radius: 50% !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25) !important;
+	box-sizing: border-box !important;
+}
+
+#aav-popup-overlay .aav-badge-text,
+.aav-verification-container .aav-badge-text {
+	font-size: 21px !important;
+	font-weight: 800 !important;
+	color: var(--aav-accent, #3b82f6) !important;
+	letter-spacing: -0.5px !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	display: inline-block !important;
+}
+
+/* Titles and Subtitles */
+#aav-popup-overlay .aav-title,
+.aav-verification-container .aav-title {
+	margin: 0 0 10px 0 !important;
+	padding: 0 !important;
+	font-size: 24px !important;
+	font-weight: 700 !important;
+	line-height: 1.25 !important;
+	color: var(--aav-card-text, #f8fafc) !important;
+	text-align: center !important;
+	border: none !important;
+	background: transparent !important;
+	letter-spacing: normal !important;
+	display: block !important;
+	width: 100% !important;
+}
+
+#aav-popup-overlay .aav-subtitle,
+.aav-verification-container .aav-subtitle {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: 14.5px !important;
+	line-height: 1.55 !important;
+	color: var(--aav-card-text, #f8fafc) !important;
+	opacity: 0.82 !important;
+	text-align: center !important;
+	border: none !important;
+	background: transparent !important;
+	display: block !important;
+	width: 100% !important;
+}
+
+/* Card Body Content */
+#aav-popup-overlay .aav-card-body,
+.aav-verification-container .aav-card-body {
+	width: 100% !important;
+	display: block !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+/* Access Denied Feedback Screen */
+#aav-popup-overlay .aav-access-denied-box,
+.aav-verification-container .aav-access-denied-box {
+	padding: 8px 0 !important;
+	text-align: center !important;
+	width: 100% !important;
+}
+
+#aav-popup-overlay .aav-denied-icon-wrap,
+.aav-verification-container .aav-denied-icon-wrap {
+	width: 64px !important;
+	height: 64px !important;
+	margin: 0 auto 16px auto !important;
+	background: rgba(239, 68, 68, 0.15) !important;
+	border: 2px solid rgba(239, 68, 68, 0.35) !important;
+	border-radius: 50% !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	color: #ef4444 !important;
+	box-sizing: border-box !important;
+}
+
+#aav-popup-overlay .aav-denied-icon,
+.aav-verification-container .aav-denied-icon {
+	width: 32px !important;
+	height: 32px !important;
+	display: block !important;
+}
+
+#aav-popup-overlay .aav-denied-title,
+.aav-verification-container .aav-denied-title {
+	margin: 0 0 14px 0 !important;
+	padding: 0 !important;
+	font-size: 22px !important;
+	font-weight: 700 !important;
+	color: #f87171 !important;
+	border: none !important;
+	background: transparent !important;
+	display: block !important;
+}
+
+#aav-popup-overlay .aav-denied-message p,
+.aav-verification-container .aav-denied-message p {
+	font-size: 15px !important;
+	line-height: 1.55 !important;
+	color: var(--aav-card-text, #f8fafc) !important;
+	opacity: 0.9 !important;
+	margin: 0 0 20px 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+}
+
+#aav-popup-overlay .aav-exit-btn,
+.aav-verification-container .aav-exit-btn {
+	background: rgba(255, 255, 255, 0.1) !important;
+	border: 1px solid rgba(255, 255, 255, 0.2) !important;
+	color: #ffffff !important;
+	padding: 10px 24px !important;
+	border-radius: 8px !important;
+	display: inline-block !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	text-decoration: none !important;
+	transition: all 0.2s ease !important;
+}
+
+#aav-popup-overlay .aav-exit-btn:hover,
+.aav-verification-container .aav-exit-btn:hover {
+	background: rgba(255, 255, 255, 0.2) !important;
+	color: #ffffff !important;
+}
+
+/* Success Feedback Screen */
+#aav-popup-overlay .aav-success-box,
+.aav-verification-container .aav-success-box {
+	padding: 16px 0 !important;
+	text-align: center !important;
+	width: 100% !important;
+}
+
+#aav-popup-overlay .aav-success-icon-wrap,
+.aav-verification-container .aav-success-icon-wrap {
+	width: 64px !important;
+	height: 64px !important;
+	margin: 0 auto 16px auto !important;
+	background: rgba(16, 185, 129, 0.15) !important;
+	border: 2px solid rgba(16, 185, 129, 0.35) !important;
+	border-radius: 50% !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	color: #10b981 !important;
+	box-sizing: border-box !important;
+}
+
+#aav-popup-overlay .aav-success-icon,
+.aav-verification-container .aav-success-icon {
+	width: 32px !important;
+	height: 32px !important;
+	display: block !important;
+}
+
+#aav-popup-overlay .aav-success-title,
+.aav-verification-container .aav-success-title {
+	margin: 0 0 10px 0 !important;
+	padding: 0 !important;
+	font-size: 20px !important;
+	font-weight: 700 !important;
+	color: #34d399 !important;
+	border: none !important;
+	background: transparent !important;
+	display: block !important;
+}
+
+#aav-popup-overlay .aav-success-message p,
+.aav-verification-container .aav-success-message p {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: 15px !important;
+	color: var(--aav-card-text, #f8fafc) !important;
+	opacity: 0.9 !important;
+	background: transparent !important;
+}
