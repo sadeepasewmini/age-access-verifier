@@ -16,7 +16,6 @@ class AAV_Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'add_settings_menu' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
-		add_action( 'admin_bar_menu', array( __CLASS__, 'add_admin_bar_menu' ), 90 );
 		add_filter( 'plugin_action_links_' . AAV_PLUGIN_BASENAME, array( __CLASS__, 'add_action_links' ) );
 	}
 
@@ -138,42 +137,5 @@ class AAV_Admin {
 		$settings = AAV_Settings::get_all();
 
 		require_once AAV_PLUGIN_DIR . 'admin/views/settings-page.php';
-	}
-
-	/**
-	 * Add Age Gate preview and quick actions to WordPress admin toolbar.
-	 *
-	 * @param WP_Admin_Bar $wp_admin_bar
-	 */
-	public static function add_admin_bar_menu( $wp_admin_bar ) {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
-
-		$wp_admin_bar->add_node(
-			array(
-				'id'    => 'aav_menu',
-				'title' => '<span class="ab-icon dashicons dashicons-shield"></span> ' . esc_html__( 'Age Gate', 'age-access-verifier' ),
-				'href'  => admin_url( 'admin.php?page=age-access-verifier' ),
-			)
-		);
-
-		$wp_admin_bar->add_node(
-			array(
-				'id'     => 'aav_preview_modal',
-				'parent' => 'aav_menu',
-				'title'  => esc_html__( 'Preview Verification Modal', 'age-access-verifier' ),
-				'href'   => add_query_arg( 'aav_preview', '1', home_url( '/' ) ),
-			)
-		);
-
-		$wp_admin_bar->add_node(
-			array(
-				'id'     => 'aav_settings_link',
-				'parent' => 'aav_menu',
-				'title'  => esc_html__( 'Settings', 'age-access-verifier' ),
-				'href'   => admin_url( 'admin.php?page=age-access-verifier' ),
-			)
-		);
 	}
 }

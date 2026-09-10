@@ -59,7 +59,7 @@ class AAV_Plugin {
 	 * Initialize all hooks.
 	 */
 	private function init_hooks() {
-		// Admin & Toolbar.
+		// Admin.
 		AAV_Admin::init();
 
 		// Public & Frontend.
