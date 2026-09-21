@@ -10,6 +10,31 @@ defined( 'ABSPATH' ) || exit;
 $settings    = AAV_Settings::get_all();
 $min_age     = ! empty( $minimum_age ) ? absint( $minimum_age ) : absint( $settings['minimum_age'] );
 $user_age    = ! empty( $age ) ? absint( $age ) : ( $min_age - 1 );
+
+// Failsafe: If visitor is actually eligible for this minimum age, grant access.
+if ( AAV_Age_Calculator::is_eligible( $user_age, $min_age ) ) {
+	AAV_Verification::set_verification( 'allowed', $user_age );
+	$raw_message = AAV_Settings::get( 'allow_message', __( 'Access Granted. Welcome to the website!', 'age-access-verifier' ) );
+	$message     = AAV_Access_Control::format_message( $raw_message, $user_age, $min_age );
+	?>
+	<div class="aav-success-box">
+		<div class="aav-success-icon-wrap">
+			<svg class="aav-success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+				<polyline points="22 4 12 14.01 9 11.01"></polyline>
+			</svg>
+		</div>
+		<h3 class="aav-success-title"><?php echo esc_html( $message ); ?></h3>
+	</div>
+	<script>
+		setTimeout(function() {
+			window.location.reload();
+		}, 600);
+	</script>
+	<?php
+	return;
+}
+
 $raw_message = $settings['block_message'];
 $message     = AAV_Access_Control::format_message( $raw_message, $user_age, $min_age );
 $redirect    = ! empty( $settings['redirect_url'] ) ? $settings['redirect_url'] : '';

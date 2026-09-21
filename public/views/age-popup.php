@@ -8,10 +8,10 @@
 defined( 'ABSPATH' ) || exit;
 
 $settings      = AAV_Settings::get_all();
-$blocked_state = AAV_Verification::is_blocked();
+$min_age       = absint( $settings['minimum_age'] );
+$blocked_state = AAV_Verification::is_blocked( $min_age );
 $is_blocked    = $blocked_state['blocked'];
 $user_age      = $blocked_state['age'];
-$min_age       = absint( $settings['minimum_age'] );
 $logo_url      = AAV_Settings::get_logo_url();
 ?>
 

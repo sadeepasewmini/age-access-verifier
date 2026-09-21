@@ -122,7 +122,7 @@ class AAV_Access_Control {
 		}
 
 		// Check if user is known to be blocked (underage).
-		$blocked_state = AAV_Verification::is_blocked();
+		$blocked_state = AAV_Verification::is_blocked( $minimum_age );
 		if ( $blocked_state['blocked'] ) {
 			self::render_blocked_screen( $blocked_state['age'] );
 			exit;
@@ -210,7 +210,16 @@ class AAV_Access_Control {
 		}
 
 		$minimum_age = (int) AAV_Settings::get( 'minimum_age', 18 );
-		$age         = ( null !== $calculated_age ) ? (int) $calculated_age : ( $minimum_age - 1 );
+
+		// If visitor actually meets required age, grant access rather than blocking.
+		if ( null !== $calculated_age && AAV_Age_Calculator::is_eligible( $calculated_age, $minimum_age ) ) {
+			AAV_Verification::set_verification( 'allowed', $calculated_age );
+			$redirect_url = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : home_url( '/' );
+			wp_safe_redirect( $redirect_url );
+			exit;
+		}
+
+		$age = ( null !== $calculated_age ) ? (int) $calculated_age : ( $minimum_age - 1 );
 
 		// Load template file with context.
 		include $template;

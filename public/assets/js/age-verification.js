@@ -138,7 +138,7 @@
 		function handleBlocked($cardBody, data) {
 			var exitBtn = '';
 			if (data.redirect_url) {
-				exitBtn = '<div class="aav-denied-actions"><a href="' + data.redirect_url + '" class="aav-btn aav-exit-btn">Leave Website</a></div>';
+				exitBtn = '<div class="aav-denied-actions"><a href="' + data.redirect_url + '" class="aav-btn aav-exit-btn">' + (aavPublicVars.strings.leaveSite || 'Leave Website') + '</a></div>';
 			}
 
 			var blockedHtml = '<div class="aav-access-denied-box">' +

@@ -107,6 +107,7 @@ class AAV_Public {
 					'invalidDob'     => AAV_Settings::get( 'invalid_dob_message', __( 'Please provide a valid date of birth.', 'age-access-verifier' ) ),
 					'futureDob'      => AAV_Settings::get( 'future_dob_message', __( 'Date of birth cannot be in the future.', 'age-access-verifier' ) ),
 					'networkError'   => __( 'An error occurred during verification. Please try again.', 'age-access-verifier' ),
+					'leaveSite'      => __( 'Leave Website', 'age-access-verifier' ),
 				),
 			)
 		);
@@ -144,20 +145,21 @@ class AAV_Public {
 	public static function render_popup_modal() {
 		$is_preview = AAV_Access_Control::is_preview();
 
+		$minimum_age = (int) AAV_Settings::get( 'minimum_age', 18 );
+
 		if ( ! $is_preview ) {
 			// Only render if protection is active, visitor is unverified, and mode is popup.
 			if ( ! AAV_Access_Control::is_protection_required() ) {
 				return;
 			}
 
-			$minimum_age = (int) AAV_Settings::get( 'minimum_age', 18 );
 			if ( AAV_Verification::is_verified( $minimum_age ) ) {
 				return;
 			}
 		}
 
-		// Check for blocked state.
-		$blocked_state = AAV_Verification::is_blocked();
+		// Check for blocked state against required minimum age.
+		$blocked_state = AAV_Verification::is_blocked( $minimum_age );
 
 		$template = locate_template( array( 'age-access-verifier/popup.php', 'templates/popup.php' ) );
 		if ( ! $template ) {

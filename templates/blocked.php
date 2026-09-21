@@ -12,6 +12,15 @@ defined( 'ABSPATH' ) || exit;
 $settings    = AAV_Settings::get_all();
 $min_age     = ! empty( $minimum_age ) ? absint( $minimum_age ) : absint( $settings['minimum_age'] );
 $user_age    = ! empty( $age ) ? absint( $age ) : ( $min_age - 1 );
+
+// Failsafe: if visitor is actually eligible, grant access and redirect.
+if ( AAV_Age_Calculator::is_eligible( $user_age, $min_age ) ) {
+	AAV_Verification::set_verification( 'allowed', $user_age );
+	$redirect_url = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : home_url( '/' );
+	wp_safe_redirect( $redirect_url );
+	exit;
+}
+
 $raw_message = $settings['block_message'];
 $message     = AAV_Access_Control::format_message( $raw_message, $user_age, $min_age );
 $redirect    = ! empty( $settings['redirect_url'] ) ? $settings['redirect_url'] : '';
@@ -94,6 +103,7 @@ $logo_url    = ! empty( $settings['logo_url'] ) ? $settings['logo_url'] : '';
 			font-weight: 600;
 			font-size: 15px;
 			transition: all 0.2s ease;
+			cursor: pointer;
 		}
 		.aav-btn:hover {
 			background: rgba(255, 255, 255, 0.2);
@@ -118,9 +128,11 @@ $logo_url    = ! empty( $settings['logo_url'] ) ? $settings['logo_url'] : '';
 		<p><?php echo esc_html( $message ); ?></p>
 
 		<?php if ( ! empty( $redirect ) ) : ?>
-			<a href="<?php echo esc_url( $redirect ); ?>" class="aav-btn">
-				<?php esc_html_e( 'Leave Website', 'age-access-verifier' ); ?>
-			</a>
+			<div class="aav-denied-actions">
+				<a href="<?php echo esc_url( $redirect ); ?>" class="aav-btn">
+					<?php esc_html_e( 'Leave Website', 'age-access-verifier' ); ?>
+				</a>
+			</div>
 		<?php endif; ?>
 	</main>
 </body>

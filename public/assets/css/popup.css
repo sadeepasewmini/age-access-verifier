@@ -235,6 +235,16 @@
 	background: transparent !important;
 }
 
+#aav-popup-overlay .aav-denied-actions,
+.aav-verification-container .aav-denied-actions {
+	display: flex !important;
+	gap: 12px !important;
+	justify-content: center !important;
+	align-items: center !important;
+	flex-wrap: wrap !important;
+	margin-top: 10px !important;
+}
+
 #aav-popup-overlay .aav-exit-btn,
 .aav-verification-container .aav-exit-btn {
 	background: rgba(255, 255, 255, 0.1) !important;

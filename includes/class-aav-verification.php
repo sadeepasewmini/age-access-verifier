@@ -52,8 +52,14 @@ class AAV_Verification {
 		// Check cookie state.
 		$state = self::get_cookie_state();
 
-		if ( 'allowed' === $state['status'] && null !== $state['age'] ) {
-			return AAV_Age_Calculator::is_eligible( $state['age'], $required_age );
+		if ( null !== $state['age'] ) {
+			if ( AAV_Age_Calculator::is_eligible( $state['age'], $required_age ) ) {
+				// If status was previously 'blocked' but now satisfies required age, upgrade to 'allowed'.
+				if ( 'blocked' === $state['status'] ) {
+					self::set_verification( 'allowed', $state['age'] );
+				}
+				return true;
+			}
 		}
 
 		return false;
@@ -62,24 +68,49 @@ class AAV_Verification {
 	/**
 	 * Check if visitor is explicitly blocked (underage).
 	 *
+	 * @param int|null $required_age Optional minimum age to verify against.
 	 * @return array {
-	 *     @type bool $blocked
+	 *     @type bool     $blocked
 	 *     @type int|null $age
 	 * }
 	 */
-	public static function is_blocked() {
+	public static function is_blocked( $required_age = null ) {
+		if ( null === $required_age ) {
+			$required_age = (int) AAV_Settings::get( 'minimum_age', 18 );
+		}
+
 		$state = self::get_cookie_state();
 
-		if ( 'blocked' === $state['status'] ) {
+		// If no cookie state or no age recorded, not blocked.
+		if ( 'none' === $state['status'] || null === $state['age'] ) {
 			return array(
-				'blocked' => true,
+				'blocked' => false,
+				'age'     => null,
+			);
+		}
+
+		// Re-evaluate eligibility against current required age.
+		$eligible = AAV_Age_Calculator::is_eligible( $state['age'], $required_age );
+
+		if ( $eligible ) {
+			// Visitor meets or exceeds the required age; not blocked.
+			if ( 'blocked' === $state['status'] ) {
+				self::set_verification( 'allowed', $state['age'] );
+			}
+			return array(
+				'blocked' => false,
 				'age'     => $state['age'],
 			);
 		}
 
+		// Visitor is underage for the required age.
+		if ( 'allowed' === $state['status'] ) {
+			self::set_verification( 'blocked', $state['age'] );
+		}
+
 		return array(
-			'blocked' => false,
-			'age'     => null,
+			'blocked' => true,
+			'age'     => $state['age'],
 		);
 	}
 
@@ -223,6 +254,20 @@ class AAV_Verification {
 					'samesite' => 'Lax',
 				)
 			);
+			if ( '/' !== $cookie_path ) {
+				setcookie(
+					self::COOKIE_NAME,
+					'',
+					array(
+						'expires'  => time() - 3600,
+						'path'     => '/',
+						'domain'   => $cookie_domain,
+						'secure'   => is_ssl(),
+						'httponly' => true,
+						'samesite' => 'Lax',
+					)
+				);
+			}
 		}
 
 		unset( $_COOKIE[ self::COOKIE_NAME ] );
